@@ -1,0 +1,39 @@
+skills:
+  create-linear-issue:
+    description: "Create a Linear issue with AI-assisted title and description"
+    instructions: |
+      Create a Linear issue using the @linear/sdk package. Follow these steps:
+
+      1. **Gather Information:**
+         - If the user provided a title and description in their command, use those
+         - If not provided, ask the user for:
+           - Issue title
+           - Issue description (optional - can be inferred from context)
+         - Optionally ask about priority, labels, or project if the user wants to specify them
+
+      2. **Get Linear Configuration:**
+         - Check for LINEAR_API_KEY environment variable
+         - If not found, check the VSCode settings: aiDevWorkflowAssistant.linearApiKey
+         - If still not found, ask the user to provide their Linear API key
+
+      3. **Create the Issue:**
+         - Use the Linear SDK to create the issue
+         - Get the user's teams and use the first team (or ask which team if multiple)
+         - Create the issue with the provided title and description
+         - If priority/labels were specified, include those as well
+
+      4. **Return Results:**
+         - Show the created issue URL
+         - Display the issue identifier (e.g., DEV-123)
+         - Confirm successful creation
+
+      **Example Usage:**
+      ```
+      /create-linear-issue Fix authentication bug in login flow
+      /create-linear-issue "Add dark mode" "Implement dark mode toggle for the application"
+      ```
+
+      **Context Awareness:**
+      - If the user has code selected or is discussing a specific bug, offer to include that context in the issue description
+      - Suggest relevant labels based on the type of work (bug, feature, etc.)
+      - Use the project's workflow rules from .llms/project-rules.md if available
