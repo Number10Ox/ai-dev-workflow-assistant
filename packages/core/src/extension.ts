@@ -1,19 +1,20 @@
-// The module 'vscode' contains the VS Code extensibility API
-// Import the module and reference it with the alias vscode in your code below
-import * as vscode from 'vscode';
 import * as fs from 'fs';
 import * as path from 'path';
+import * as vscode from 'vscode';
+
+import { IssueTrackerRegistry } from './issues/providerRegistry';
 
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
-export function activate(context: vscode.ExtensionContext) {
-
-	// Use the console to output diagnostic information (console.log) and errors (console.error)
-	// This line of code will only be executed once when your extension is activated
+export async function activate(context: vscode.ExtensionContext) {
 	console.log('Congratulations, your extension "ai-dev-workflow-assistant" is now active!');
 
 	// Load workflow rules on activation
 	loadWorkflowRules();
+
+	// Initialize the issue tracker registry
+	const trackerRegistry = new IssueTrackerRegistry();
+	await trackerRegistry.discoverProviders();
 
 	// The command has been defined in the package.json file
 	// Now provide the implementation of the command with registerCommand
@@ -33,7 +34,27 @@ export function activate(context: vscode.ExtensionContext) {
 		viewWorkflowRules();
 	});
 
-	context.subscriptions.push(disposable, loadRulesCommand, viewRulesCommand);
+	const createIssueCommand = vscode.commands.registerCommand('ai-dev-workflow-assistant.createIssue', async () => {
+		const tracker = await trackerRegistry.selectProvider();
+		if (!tracker) {
+			return;
+		}
+
+		const title = await vscode.window.showInputBox({ prompt: 'Enter issue title' });
+		if (!title) { return; }
+
+		const description = await vscode.window.showInputBox({ prompt: 'Enter issue description' });
+		if (!description) { return; }
+
+		try {
+			const issue = await tracker.createIssue(title, description);
+			vscode.window.showInformationMessage(`Issue created: ${issue.url}`);
+		} catch (error) {
+			vscode.window.showErrorMessage(`Failed to create issue: ${error}`);
+		}
+	});
+
+	context.subscriptions.push(disposable, loadRulesCommand, viewRulesCommand, createIssueCommand);
 }
 
 // This method is called when your extension is deactivated

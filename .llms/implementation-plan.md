@@ -3,6 +3,8 @@
 ## Overview
 This document outlines the complete implementation plan for the AI Dev Workflow Assistant VSCode extension. The system provides AI-assisted developer workflow management with customizable rules, GitHub integration, and issue tracking support.
 
+**Note:** This technical implementation plan is complemented by the [Story Map](story-map.md) which defines the user-centric requirements and workflow.
+
 ## Current Status
 ✅ **Completed:**
 - VSCode extension scaffolded with TypeScript and webpack
@@ -10,6 +12,7 @@ This document outlines the complete implementation plan for the AI Dev Workflow 
 - Project and personal rules templates
 - Extension commands for rule management
 - Debug environment set up
+- Story map created with user stories
 
 🔄 **In Progress:**
 - Workflow rules definition and authoring system
@@ -177,10 +180,11 @@ This document outlines the complete implementation plan for the AI Dev Workflow 
 - [ ] Template system
 
 ### Phase 4: Issue Tracking
-- [ ] Abstract tracker interface
-- [ ] GitHub Issues adapter
-- [ ] JIRA/Linear adapters
-- [ ] Context extraction
+- [x] Abstract tracker interface
+- [x] Linear adapters
+- [x] Context extraction
+- [ ] JIRA/Linear adapters (Linear done, JIRA pending)
+- [ ] Add ticket creation commands (basic command added)
 
 ### Phase 5: Advanced Features
 - [ ] Plugin system
