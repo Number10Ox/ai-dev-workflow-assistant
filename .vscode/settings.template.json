@@ -1,0 +1,14 @@
+// Copy this file to settings.json and fill in your API keys
+// DO NOT commit settings.json - it contains secrets
+{
+	"files.exclude": {
+		"out": false,
+		"dist": false
+	},
+	"search.exclude": {
+		"out": true,
+		"dist": true
+	},
+	"typescript.tsc.autoDetect": "off",
+	"linearTrackerProvider.apiKey": "YOUR_LINEAR_API_KEY_HERE"
+}
