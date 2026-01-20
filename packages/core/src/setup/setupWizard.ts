@@ -173,9 +173,9 @@ async function setupGoogleDriveMCP(status: SetupStatus): Promise<void> {
     '1. Create a project (or use existing)\n' +
     '2. Enable Drive API, Sheets API, Docs API\n' +
     '3. Create OAuth Client ID (Desktop App)\n' +
-    '4. Download the JSON credentials',
+    '4. DOWNLOAD the JSON credentials file',
     'Open Google Cloud Console',
-    'I have credentials',
+    'I have the JSON file',
     'Cancel'
   );
 
@@ -185,7 +185,11 @@ async function setupGoogleDriveMCP(status: SetupStatus): Promise<void> {
     );
 
     const ready = await vscode.window.showInformationMessage(
-      'After creating OAuth credentials and downloading the JSON file, click Continue.',
+      'After creating OAuth Client ID:\n\n' +
+      '1. Click on the client ID you created\n' +
+      '2. Click "DOWNLOAD JSON" at the top\n' +
+      '3. Save the file somewhere you can find it\n\n' +
+      'Click Continue when you have the JSON file.',
       'Continue',
       'Cancel'
     );
@@ -197,56 +201,52 @@ async function setupGoogleDriveMCP(status: SetupStatus): Promise<void> {
     return;
   }
 
-  // Get Client ID
-  const clientId = await vscode.window.showInputBox({
-    prompt: 'Enter your OAuth Client ID',
-    placeHolder: 'xxxx.apps.googleusercontent.com',
-    validateInput: (value) => {
-      if (!value) {
-        return 'Client ID is required';
-      }
-      if (!value.includes('.apps.googleusercontent.com')) {
-        return 'Client ID should end with .apps.googleusercontent.com';
-      }
-      return null;
-    }
-  });
-
-  if (!clientId) {
-    return;
-  }
-
-  // Get Client Secret
-  const clientSecret = await vscode.window.showInputBox({
-    prompt: 'Enter your OAuth Client Secret',
-    password: true,
-    placeHolder: 'GOCSPX-xxxxx'
-  });
-
-  if (!clientSecret) {
-    return;
-  }
-
   // Credentials directory
-  const defaultCredsDir = path.join(os.homedir(), '.gdrive-mcp');
-  const credsDir = await vscode.window.showInputBox({
-    prompt: 'Where should credentials be stored?',
-    value: defaultCredsDir,
-    validateInput: (value) => {
-      if (!value) {
-        return 'Path is required';
-      }
-      return null;
-    }
-  });
-
-  if (!credsDir) {
-    return;
-  }
+  const credsDir = path.join(os.homedir(), '.gdrive-mcp');
 
   // Create credentials directory if it doesn't exist
   if (!fs.existsSync(credsDir)) {
     fs.mkdirSync(credsDir, { recursive: true });
+  }
+
+  const oauthKeysPath = path.join(credsDir, 'gcp-oauth.keys.json');
+
+  // Ask user to select the JSON file
+  const fileChoice = await vscode.window.showInformationMessage(
+    `Now select the OAuth JSON file you downloaded.\n\n` +
+    `It will be copied to: ${oauthKeysPath}`,
+    'Select JSON File',
+    'Cancel'
+  );
+
+  if (fileChoice !== 'Select JSON File') {
+    return;
+  }
+
+  const fileUri = await vscode.window.showOpenDialog({
+    canSelectMany: false,
+    filters: { 'JSON Files': ['json'] },
+    title: 'Select OAuth Credentials JSON'
+  });
+
+  if (!fileUri || fileUri.length === 0) {
+    return;
+  }
+
+  // Copy the file to the credentials directory
+  const sourceFile = fileUri[0].fsPath;
+  try {
+    const content = fs.readFileSync(sourceFile, 'utf8');
+    // Validate it looks like OAuth credentials
+    const parsed = JSON.parse(content);
+    if (!parsed.installed && !parsed.web) {
+      vscode.window.showErrorMessage('This does not appear to be a valid OAuth credentials file.');
+      return;
+    }
+    fs.writeFileSync(oauthKeysPath, content);
+  } catch (error) {
+    vscode.window.showErrorMessage(`Failed to copy credentials file: ${error}`);
+    return;
   }
 
   // Update Claude config
@@ -269,9 +269,7 @@ async function setupGoogleDriveMCP(status: SetupStatus): Promise<void> {
     command: 'npx',
     args: ['-y', '@isaacphi/mcp-gdrive'],
     env: {
-      GDRIVE_CREDS_DIR: credsDir,
-      CLIENT_ID: clientId,
-      CLIENT_SECRET: clientSecret
+      GDRIVE_CREDS_DIR: credsDir
     }
   };
 
@@ -279,15 +277,16 @@ async function setupGoogleDriveMCP(status: SetupStatus): Promise<void> {
 
   // Prompt to authenticate
   const authChoice = await vscode.window.showInformationMessage(
-    'Configuration saved! You need to authenticate with Google once.\n\n' +
-    'Run this in terminal to complete setup:\n' +
-    `GDRIVE_CREDS_DIR="${credsDir}" CLIENT_ID="${clientId}" CLIENT_SECRET="${clientSecret}" npx @isaacphi/mcp-gdrive`,
+    'Credentials file saved! Now authenticate with Google.\n\n' +
+    'Run this command in terminal:\n' +
+    `GDRIVE_CREDS_DIR="${credsDir}" npx @isaacphi/mcp-gdrive\n\n` +
+    'A browser will open for Google sign-in. After authenticating, press Ctrl+C to stop the server.',
     'Copy Command',
     'Done'
   );
 
   if (authChoice === 'Copy Command') {
-    const command = `GDRIVE_CREDS_DIR="${credsDir}" CLIENT_ID="${clientId}" CLIENT_SECRET="${clientSecret}" npx @isaacphi/mcp-gdrive`;
+    const command = `GDRIVE_CREDS_DIR="${credsDir}" npx @isaacphi/mcp-gdrive`;
     await vscode.env.clipboard.writeText(command);
     vscode.window.showInformationMessage('Command copied to clipboard! Paste in terminal to authenticate.');
   }
