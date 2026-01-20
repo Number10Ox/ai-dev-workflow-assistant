@@ -1,8 +1,8 @@
 {
-  "name": "ai-dev-workflow-assistant-monorepo",
+  "name": "dev-workflow-assistant-monorepo",
   "version": "0.0.1",
   "private": true,
-  "description": "AI-assisted developer workflow management - monorepo",
+  "description": "Developer workflow management with AI assistance - monorepo",
   "workspaces": [
     "packages/*"
   ],

@@ -1,7 +1,7 @@
 {
-  "name": "ai-dev-workflow-assistant",
-  "displayName": "AI Dev Workflow Assistant",
-  "description": "AI-assisted developer workflow management with GitHub and issue tracking integration",
+  "name": "dev-workflow-assistant",
+  "displayName": "Dev Workflow Assistant",
+  "description": "Developer workflow management with AI assistance, GitHub and issue tracking integration",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.108.1"
@@ -14,19 +14,19 @@
   "contributes": {
     "commands": [
       {
-        "command": "ai-dev-workflow-assistant.helloWorld",
+        "command": "dev-workflow-assistant.helloWorld",
         "title": "Hello World"
       },
       {
-        "command": "ai-dev-workflow-assistant.loadRules",
+        "command": "dev-workflow-assistant.loadRules",
         "title": "Reload Workflow Rules"
       },
       {
-        "command": "ai-dev-workflow-assistant.viewRules",
+        "command": "dev-workflow-assistant.viewRules",
         "title": "View Project Workflow Rules"
       },
       {
-        "command": "ai-dev-workflow-assistant.createIssue",
+        "command": "dev-workflow-assistant.createIssue",
         "title": "Create Issue"
       }
     ]

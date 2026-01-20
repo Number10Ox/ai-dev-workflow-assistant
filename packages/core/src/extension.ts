@@ -7,7 +7,7 @@ import { IssueTrackerRegistry } from './issues/providerRegistry';
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
 export async function activate(context: vscode.ExtensionContext) {
-	console.log('Congratulations, your extension "ai-dev-workflow-assistant" is now active!');
+	console.log('Congratulations, your extension "dev-workflow-assistant" is now active!');
 
 	// Load workflow rules on activation
 	loadWorkflowRules();
@@ -19,22 +19,22 @@ export async function activate(context: vscode.ExtensionContext) {
 	// The command has been defined in the package.json file
 	// Now provide the implementation of the command with registerCommand
 	// The commandId parameter must match the command field in package.json
-	const disposable = vscode.commands.registerCommand('ai-dev-workflow-assistant.helloWorld', () => {
+	const disposable = vscode.commands.registerCommand('dev-workflow-assistant.helloWorld', () => {
 		// The code you place here will be executed every time your command is executed
 		// Display a message box to the user
 		vscode.window.showInformationMessage('Hello World from AI Dev Workflow Assistant!');
 	});
 
-	const loadRulesCommand = vscode.commands.registerCommand('ai-dev-workflow-assistant.loadRules', () => {
+	const loadRulesCommand = vscode.commands.registerCommand('dev-workflow-assistant.loadRules', () => {
 		loadWorkflowRules();
 		vscode.window.showInformationMessage('Workflow rules reloaded!');
 	});
 
-	const viewRulesCommand = vscode.commands.registerCommand('ai-dev-workflow-assistant.viewRules', () => {
+	const viewRulesCommand = vscode.commands.registerCommand('dev-workflow-assistant.viewRules', () => {
 		viewWorkflowRules();
 	});
 
-	const createIssueCommand = vscode.commands.registerCommand('ai-dev-workflow-assistant.createIssue', async () => {
+	const createIssueCommand = vscode.commands.registerCommand('dev-workflow-assistant.createIssue', async () => {
 		const tracker = await trackerRegistry.selectProvider();
 		if (!tracker) {
 			return;
