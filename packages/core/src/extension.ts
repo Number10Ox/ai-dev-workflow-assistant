@@ -3,6 +3,7 @@ import * as path from 'path';
 import * as vscode from 'vscode';
 
 import { IssueTrackerRegistry } from './issues/providerRegistry';
+import { runSetupWizard } from './setup/setupWizard';
 
 // This method is called when your extension is activated
 // Your extension is activated the very first time the command is executed
@@ -54,7 +55,11 @@ export async function activate(context: vscode.ExtensionContext) {
 		}
 	});
 
-	context.subscriptions.push(disposable, loadRulesCommand, viewRulesCommand, createIssueCommand);
+	const setupWizardCommand = vscode.commands.registerCommand('dev-workflow-assistant.setupWizard', () => {
+		runSetupWizard();
+	});
+
+	context.subscriptions.push(disposable, loadRulesCommand, viewRulesCommand, createIssueCommand, setupWizardCommand);
 }
 
 // This method is called when your extension is deactivated

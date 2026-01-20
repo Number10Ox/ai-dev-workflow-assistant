@@ -1,71 +1,134 @@
-# ai-dev-workflow-assistant README
+# Dev Workflow Assistant
 
-This is the README for your extension "ai-dev-workflow-assistant". After writing up a brief description, we recommend including the following sections.
+A VS Code extension for AI-assisted developer workflow management with issue tracking integration.
 
 ## Features
 
-Describe specific features of your extension including screenshots of your extension in action. Image paths are relative to this README file.
+- **Issue Tracking Integration**: Create and manage issues via pluggable providers (Linear, Jira, etc.)
+- **Workflow Rules**: Load and apply project-specific workflow rules from `.llms/project-rules.md`
+- **Google Drive Integration**: Access project documentation via MCP server
 
-For example if there is an image subfolder under your extension project workspace:
+## Monorepo Structure
 
-\!\[feature X\]\(images/feature-x.png\)
+```
+packages/
+├── core/                    # Main VS Code extension
+└── linear-provider/         # Linear issue tracker provider
+```
 
-> Tip: Many popular extensions utilize animations. This is an excellent way to show off your extension! We recommend short, focused animations that are easy to follow.
+## Setup
 
-## Requirements
+### 1. Install Dependencies
 
-If you have any requirements or dependencies, add a section describing those and how to install and configure them.
+```bash
+npm install
+```
 
-## Extension Settings
+### 2. Configure Settings
 
-Include if your extension adds any VS Code settings through the `contributes.configuration` extension point.
+Copy the settings template:
+```bash
+cp .vscode/settings.template.json .vscode/settings.json
+```
 
-For example:
+Edit `.vscode/settings.json` and add your API keys.
 
-This extension contributes the following settings:
+### 3. Build
 
-* `myExtension.enable`: Enable/disable this extension.
-* `myExtension.thing`: Set to `blah` to do something.
+```bash
+npm run compile
+```
 
-## Known Issues
+### 4. Run in Development
 
-Calling out known issues can help limit users opening duplicate issues against your extension.
+Press F5 in VS Code to launch the Extension Development Host.
 
-## Release Notes
+Use **"Run All Extensions"** from the debug dropdown to test with all provider extensions.
 
-Users appreciate release notes as you update your extension.
+## Issue Tracker Providers
 
-### 1.0.0
+### Linear Provider
 
-Initial release of ...
+1. Get your Linear API key from [Linear Settings > API](https://linear.app/settings/api)
+2. Add to VS Code settings:
+   ```json
+   {
+     "linearTrackerProvider.apiKey": "lin_api_xxxxx"
+   }
+   ```
 
-### 1.0.1
+## Google Drive MCP Server (Optional)
 
-Fixed issue #.
+To access Google Docs/Sheets from Claude, set up the `@isaacphi/mcp-gdrive` MCP server.
 
-### 1.1.0
+### 1. Create Google Cloud OAuth Credentials
 
-Added features X, Y, and Z.
+1. Go to [Google Cloud Console](https://console.cloud.google.com/)
+2. Create a new project (or select existing)
+3. Enable APIs:
+   - Google Drive API
+   - Google Sheets API
+   - Google Docs API
+4. Go to **Credentials** > **Create Credentials** > **OAuth Client ID**
+5. Select **Desktop App**
+6. Download the JSON file
 
----
+### 2. Configure MCP Server
 
-## Following extension guidelines
+Add to your Claude Code settings (`~/.claude.json` or VS Code settings):
 
-Ensure that you've read through the extensions guidelines and follow the best practices for creating your extension.
+```json
+{
+  "mcpServers": {
+    "gdrive": {
+      "command": "npx",
+      "args": ["-y", "@isaacphi/mcp-gdrive"],
+      "env": {
+        "GDRIVE_CREDS_DIR": "/path/to/credentials/dir",
+        "CLIENT_ID": "your-client-id.apps.googleusercontent.com",
+        "CLIENT_SECRET": "your-client-secret"
+      }
+    }
+  }
+}
+```
 
-* [Extension Guidelines](https://code.visualstudio.com/api/references/extension-guidelines)
+### 3. Authenticate
 
-## Working with Markdown
+Run the MCP server once to complete OAuth flow:
+```bash
+GDRIVE_CREDS_DIR=/path/to/creds CLIENT_ID=xxx CLIENT_SECRET=xxx npx @isaacphi/mcp-gdrive
+```
 
-You can author your README using Visual Studio Code. Here are some useful editor keyboard shortcuts:
+This opens a browser for Google authentication. Credentials are saved for future use.
 
-* Split the editor (`Cmd+\` on macOS or `Ctrl+\` on Windows and Linux).
-* Toggle preview (`Shift+Cmd+V` on macOS or `Shift+Ctrl+V` on Windows and Linux).
-* Press `Ctrl+Space` (Windows, Linux, macOS) to see a list of Markdown snippets.
+### Available MCP Tools
 
-## For more information
+- `gdrive_search` - Search for files in Google Drive
+- `gdrive_read_file` - Read file contents (Docs auto-convert to Markdown)
+- `gsheets_read` - Read spreadsheet data
+- `gsheets_update_cell` - Update spreadsheet cells
 
-* [Visual Studio Code's Markdown Support](http://code.visualstudio.com/docs/languages/markdown)
-* [Markdown Syntax Reference](https://help.github.com/articles/markdown-basics/)
+## Commands
 
-**Enjoy!**
+- **Create Issue** - Create an issue using the configured tracker provider
+- **Reload Workflow Rules** - Reload rules from `.llms/project-rules.md`
+- **View Project Workflow Rules** - Open the project rules file
+
+## Development
+
+```bash
+# Build all packages
+npm run compile
+
+# Build specific package
+npm run compile:core
+npm run compile:linear
+
+# Watch mode
+npm run watch
+```
+
+## License
+
+MIT

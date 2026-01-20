@@ -28,6 +28,10 @@
       {
         "command": "dev-workflow-assistant.createIssue",
         "title": "Create Issue"
+      },
+      {
+        "command": "dev-workflow-assistant.setupWizard",
+        "title": "Dev Workflow Assistant: Setup Wizard"
       }
     ]
   },
