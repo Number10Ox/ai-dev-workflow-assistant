@@ -1,7 +1,7 @@
-# AI Dev Workflow Assistant - Story Map
+# DevEx Service Bridge - Story Map
 
-## Backbone: AI-Assisted Development Workflow Standardization
-**As a software engineer, I want an AI assistant that standardizes development outputs (plans, tickets, PRs, test instructions, and docs) so our workflow stays consistent under pressure and team coordination improves without relying on perfect human discipline.**
+## Backbone: Unified Developer Service Integration
+**As a software engineer, I want a VS Code extension that bridges external developer services (issue trackers, documentation platforms, etc.) into my editor so I can interact with all my tools from a single unified interface without context-switching.**
 
 ### Main User Journey
 1. **Ideation** → 1-pager/Feature Spec

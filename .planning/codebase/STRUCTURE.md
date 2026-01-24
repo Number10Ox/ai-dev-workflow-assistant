@@ -5,7 +5,7 @@
 ## Directory Layout
 
 ```
-dev-workflow-assistant-monorepo/
+devex-service-bridge/
 ├── packages/                           # Monorepo workspace packages
 │   ├── core/                           # Main VS Code extension (host)
 │   │   ├── src/

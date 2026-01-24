@@ -1,6 +1,6 @@
-# Dev Workflow Assistant
+# DevEx Service Bridge
 
-A VS Code extension for AI-assisted developer workflow management with issue tracking integration.
+A VS Code extension that bridges external developer services (issue trackers, documentation platforms, etc.) into a unified in-editor experience.
 
 ## Features
 

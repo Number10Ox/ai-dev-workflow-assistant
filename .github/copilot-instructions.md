@@ -1,6 +1,6 @@
 - [x] Verify that the copilot-instructions.md file in the .github directory is created. - File created successfully.
 
-- [x] Clarify Project Requirements - Requirements already provided: VSCode extension for AI-assisted developer workflow.
+- [x] Clarify Project Requirements - Requirements already provided: VSCode extension bridging external developer services into a unified experience.
 
 - [x] Scaffold the Project
 	- Project scaffolded successfully with TypeScript, webpack, and Git initialized.

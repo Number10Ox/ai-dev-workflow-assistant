@@ -1,8 +1,8 @@
 {
-  "name": "dev-workflow-assistant-monorepo",
+  "name": "devex-service-bridge-monorepo",
   "version": "0.0.1",
   "private": true,
-  "description": "Developer workflow management with AI assistance - monorepo",
+  "description": "VS Code extension bridging external developer services into a unified experience",
   "workspaces": [
     "packages/*"
   ],

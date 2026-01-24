@@ -13,7 +13,7 @@ export async function runSetupWizard(): Promise<void> {
 
   // Welcome message
   const welcomeChoice = await vscode.window.showInformationMessage(
-    'Welcome to Dev Workflow Assistant Setup! This wizard will help you configure integrations.',
+    'Welcome to DevEx Service Bridge Setup! This wizard will help you configure integrations.',
     'Start Setup',
     'View Status',
     'Cancel'
@@ -71,7 +71,7 @@ async function showStatus(status: SetupStatus): Promise<void> {
   const linearStatus = status.linearConfigured ? '✓ Configured' : '✗ Not configured';
   const gdriveStatus = status.gdriveConfigured ? '✓ Configured' : '✗ Not configured';
 
-  const message = `Dev Workflow Assistant Status:
+  const message = `DevEx Service Bridge Status:
 
 • Linear Integration: ${linearStatus}
 • Google Drive MCP: ${gdriveStatus}`;

@@ -1,7 +1,7 @@
 {
-  "name": "dev-workflow-assistant",
-  "displayName": "Dev Workflow Assistant",
-  "description": "Developer workflow management with AI assistance, GitHub and issue tracking integration",
+  "name": "devex-service-bridge",
+  "displayName": "DevEx Service Bridge",
+  "description": "Bridges external developer services (issue trackers, docs, etc.) into VS Code",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.108.1"
@@ -14,24 +14,24 @@
   "contributes": {
     "commands": [
       {
-        "command": "dev-workflow-assistant.helloWorld",
+        "command": "devex-service-bridge.helloWorld",
         "title": "Hello World"
       },
       {
-        "command": "dev-workflow-assistant.loadRules",
+        "command": "devex-service-bridge.loadRules",
         "title": "Reload Workflow Rules"
       },
       {
-        "command": "dev-workflow-assistant.viewRules",
+        "command": "devex-service-bridge.viewRules",
         "title": "View Project Workflow Rules"
       },
       {
-        "command": "dev-workflow-assistant.createIssue",
+        "command": "devex-service-bridge.createIssue",
         "title": "Create Issue"
       },
       {
-        "command": "dev-workflow-assistant.setupWizard",
-        "title": "Dev Workflow Assistant: Setup Wizard"
+        "command": "devex-service-bridge.setupWizard",
+        "title": "DevEx Service Bridge: Setup Wizard"
       }
     ]
   },

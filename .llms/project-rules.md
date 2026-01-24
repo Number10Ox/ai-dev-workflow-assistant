@@ -1,4 +1,4 @@
-# AI Workflow Rules for AI Dev Workflow Assistant
+# Workflow Rules for DevEx Service Bridge
 
 ## Planning Rules
 ### Rule 1: Planning Requirement

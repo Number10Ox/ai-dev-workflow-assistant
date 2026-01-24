@@ -1,7 +1,7 @@
-# AI Dev Workflow Assistant - Implementation Plan
+# DevEx Service Bridge - Implementation Plan
 
 ## Overview
-This document outlines the complete implementation plan for the AI Dev Workflow Assistant VSCode extension. The system provides AI-assisted developer workflow management with customizable rules, GitHub integration, and issue tracking support.
+This document outlines the complete implementation plan for the DevEx Service Bridge VSCode extension. The system bridges external developer services (issue trackers, documentation platforms, etc.) into a unified VS Code experience via pluggable providers.
 
 **Note:** This technical implementation plan is complemented by the [Story Map](story-map.md) which defines the user-centric requirements and workflow.
 

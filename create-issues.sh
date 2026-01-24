@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# GitHub Issues Creation Script for AI Dev Workflow Assistant
+# GitHub Issues Creation Script for DevEx Service Bridge
 # Run this after setting up your GitHub repository
 
 # Prerequisites:

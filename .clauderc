@@ -13,7 +13,7 @@ skills:
 
       2. **Get Linear Configuration:**
          - Check for LINEAR_API_KEY environment variable
-         - If not found, check the VSCode settings: aiDevWorkflowAssistant.linearApiKey
+         - If not found, check the VSCode settings: devexServiceBridge.linearApiKey
          - If still not found, ask the user to provide their Linear API key
 
       3. **Create the Issue:**

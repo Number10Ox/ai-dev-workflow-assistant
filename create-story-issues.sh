@@ -191,4 +191,4 @@ gh issue create \
   --label "enhancement,P2"
 
 echo "GitHub Issues created successfully from Story Map!"
-echo "View them at: https://github.com/Number10Ox/ai-dev-workflow-assistant/issues"
+echo "View them at: https://github.com/Number10Ox/devex-service-bridge/issues"
