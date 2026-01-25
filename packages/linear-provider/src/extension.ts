@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { LinearTracker, IssueTracker, Issue } from './linearTracker';
+import { LinearTracker, IssueTracker, Issue, IssueCreateInput, IssueFilter } from './linearTracker';
 
 let tracker: LinearTracker | undefined;
 
@@ -38,14 +38,16 @@ export function activate(context: vscode.ExtensionContext): IssueTracker | undef
 
   // Return the API for other extensions to consume
   return tracker ? {
-    createIssue: (title: string, description: string, labels?: string[]) =>
-      tracker!.createIssue(title, description, labels),
+    createIssue: (input: IssueCreateInput) =>
+      tracker!.createIssue(input),
     updateIssue: (id: string, updates: Partial<Issue>) =>
       tracker!.updateIssue(id, updates),
     getIssue: (id: string) =>
       tracker!.getIssue(id),
-    listIssues: (status?: string) =>
-      tracker!.listIssues(status),
+    listIssues: (filter?: IssueFilter) =>
+      tracker!.listIssues(filter),
+    queryByExternalId: (externalId: string) =>
+      tracker!.queryByExternalId(externalId),
   } : undefined;
 }
 

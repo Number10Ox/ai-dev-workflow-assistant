@@ -48,7 +48,7 @@ export async function activate(context: vscode.ExtensionContext) {
 		if (!description) { return; }
 
 		try {
-			const issue = await tracker.createIssue(title, description);
+			const issue = await tracker.createIssue({ title, description });
 			vscode.window.showInformationMessage(`Issue created: ${issue.url}`);
 		} catch (error) {
 			vscode.window.showErrorMessage(`Failed to create issue: ${error}`);
