@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { IssueTracker } from './tracker';
+import { BridgeCapabilities, getDefaultCapabilities, CapabilityProvider } from './capabilities';
 
 const KNOWN_PROVIDERS = [
   'jedwards.linear-tracker-provider',
@@ -55,7 +56,8 @@ export class IssueTrackerRegistry {
       typeof obj.createIssue === 'function' &&
       typeof obj.updateIssue === 'function' &&
       typeof obj.getIssue === 'function' &&
-      typeof obj.listIssues === 'function'
+      typeof obj.listIssues === 'function' &&
+      typeof obj.queryByExternalId === 'function'  // New required method
     );
   }
 
@@ -122,4 +124,11 @@ export class IssueTrackerRegistry {
     };
     return displayNames[id] || id;
   }
+
+  getCapabilities(): BridgeCapabilities {
+    return getDefaultCapabilities(this.getAvailableProviders());
+  }
 }
+
+// Re-export capabilities types
+export { BridgeCapabilities, BRIDGE_API_VERSION } from './capabilities';
