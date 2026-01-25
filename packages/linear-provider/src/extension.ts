@@ -1,9 +1,21 @@
 import * as vscode from 'vscode';
 import { LinearTracker, IssueTracker, Issue, IssueCreateInput, IssueFilter } from './linearTracker';
 
+// Re-export types for consumers
+export { Issue, IssueCreateInput, IssueFilter } from './linearTracker';
+
+// Define exported API interface
+export interface IssueTrackerAPI {
+  createIssue(input: IssueCreateInput): Promise<Issue>;
+  updateIssue(id: string, updates: Partial<Issue>): Promise<Issue>;
+  getIssue(id: string): Promise<Issue>;
+  listIssues(filter?: IssueFilter): Promise<Issue[]>;
+  queryByExternalId(externalId: string): Promise<Issue | null>;
+}
+
 let tracker: LinearTracker | undefined;
 
-export function activate(context: vscode.ExtensionContext): IssueTracker | undefined {
+export function activate(context: vscode.ExtensionContext): IssueTrackerAPI | undefined {
   console.log('Linear Tracker Provider is now active');
 
   const apiKey = vscode.workspace
