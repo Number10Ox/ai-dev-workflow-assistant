@@ -12,8 +12,10 @@
     "lint": "npm run lint --workspaces --if-present",
     "compile:core": "npm run compile -w packages/core",
     "compile:linear": "npm run compile -w packages/linear-provider",
+    "compile:gworkspace": "npm run compile -w packages/gworkspace-provider",
     "watch:core": "npm run watch -w packages/core",
-    "watch:linear": "npm run watch -w packages/linear-provider"
+    "watch:linear": "npm run watch -w packages/linear-provider",
+    "watch:gworkspace": "npm run watch -w packages/gworkspace-provider"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
